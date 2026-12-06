@@ -148,6 +148,8 @@ class EndToEnd(unittest.TestCase):
         self.assertNotIn("__YEAR__", html)
         self.assertNotIn("Alpha", html)
         self.assertIn("Project A", html)
+        self.assertIn('id="save"', html)  # share image button
+        self.assertIn("https://github.com/techvaness/Claude-Code-Wrap", html)  # link back on the last card
         if shutil.which("node"):
             js = re.search(r"<script>\n(.*)</script>", html, re.S).group(1)
             p = os.path.join(self.tmp, "page.js")

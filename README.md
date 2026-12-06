@@ -30,6 +30,7 @@ One Python script reads the Claude Code files already on your computer, counts y
 - [Where the numbers come from](#where-the-numbers-come-from)
 - [How it works](#how-it-works)
 - [Privacy](#privacy)
+- [Gallery](#gallery)
 - [Project layout](#project-layout)
 - [Contributing](#contributing)
 - [FAQ](#faq)
@@ -79,6 +80,14 @@ It works on phones too:
 </p>
 
 Every card has its own link: add `#card-5` to the page address to open on card 5.
+
+### Share it
+
+The last card has a **Save as image** button. It draws a 1080x1350 PNG sized for Instagram, X and LinkedIn posts, right in your browser:
+
+<p align="center"><img src="docs/screenshots/share-image.png" alt="Share image made by the Save as image button" width="360"></p>
+
+Post it with **#ClaudeCodeWrapped**, and add yours to the [gallery](#gallery).
 
 ---
 
@@ -219,6 +228,16 @@ The page is a single HTML file with the data baked in. It loads two Google Fonts
 
 ---
 
+## Gallery
+
+What did your year look like? Add your Wrapped share image here with a pull request (see [how to add yours](CONTRIBUTING.md#add-your-wrapped-to-the-gallery)). Use `--anonymize` if your project names are private.
+
+| | Who | Personality | Prompts | Best streak |
+|---|---|---|---|---|
+| | *Be the first: open a pull request* | | | |
+
+---
+
 ## Project layout
 
 ```text
@@ -233,6 +252,7 @@ Claude-Code-Wrap/
 ├── docs/
 │   ├── index.html           live demo (GitHub Pages), built from the sample data
 │   └── screenshots/         images used in this README
+├── gallery/                 share images people add (see Gallery)
 ├── tests/
 │   └── test_wrapped.py      unit and end-to-end tests with a fake ~/.claude and git repo
 └── .github/workflows/ci.yml tests on Linux, macOS and Windows

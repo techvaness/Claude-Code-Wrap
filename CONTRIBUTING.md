@@ -13,6 +13,7 @@ Thanks for helping. This guide takes you from a fresh clone to a merged pull req
 - [Changing the look](#changing-the-look)
 - [Tests](#tests)
 - [Updating the screenshots and demo](#updating-the-screenshots-and-demo)
+- [Add your Wrapped to the gallery](#add-your-wrapped-to-the-gallery)
 - [Pull requests](#pull-requests)
 - [Reporting bugs](#reporting-bugs)
 
@@ -195,6 +196,24 @@ rm docs/data.json
 ```
 
 CI fails if `docs/index.html` is out of date. For screenshots, open `docs/index.html#card-N` at 1280x720 (and 390x844 for the phone images), take a screenshot, and save it in `docs/screenshots/` with the same file name.
+
+## Add your Wrapped to the gallery
+
+The easiest first pull request:
+
+1. Make your page: `python scripts/wrapped.py --out mine --anonymize --name "Your Name"` (drop `--anonymize` if you're happy to show project names).
+2. Open `mine/index.html`, go to the last card and click **Save as image**.
+3. Copy the PNG to `gallery/<your-github-username>.png` (under 500 KB please).
+4. Add one row to the Gallery table in `README.md`:
+
+   ```markdown
+   | <img src="gallery/your-username.png" width="120"> | [@your-username](https://github.com/your-username) | The Dawn Architect | 10,224 | 47 days |
+   ```
+
+   If the table still has the "Be the first" row, replace that row with yours.
+5. Open a pull request titled "Gallery: @your-username".
+
+Only add your own Wrapped, and only what you're happy to share publicly.
 
 ## Pull requests
 
