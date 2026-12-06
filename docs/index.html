@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Wrapped 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE occasion: a year-end story, loud and personal, every number real
+   IDEA a pocket story deck like a music app's year-in-review: one flat colour card per stat
+   PICTURE each card draws its own figure large: day grid, month bars, 24h clock, repo bars, word wall
+   COLOUR fixed palette in both themes: clay, forest with lime, pink, cobalt, sun, paper
+   TYPE Archivo 900 for figures and titles, Inter for text
+   LAYOUT laptop: text left, picture right, one card per screen; phone: stacked, swipe */
+:root{color-scheme:dark;--clay:#d97757;--forest:#0f3d2e;--lime:#c6f36b;--pink:#ff9ec4;--plum:#2a0a1c;--cobalt:#1f3bff;--sun:#ffd84d;--soot:#1a1406;--paper:#f6f3ee;--ink:#141210}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#141210;color:#fff;font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:64px max(5vw,16px) 88px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--g);color:var(--f)}
+.s>*{max-width:640px}
+h1,h2,.big{font-family:Archivo,Impact,sans-serif;font-weight:900;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(48px,8.4vw,108px);overflow-wrap:anywhere}
+h2{font-size:clamp(32px,4.6vw,52px)}
+.big{font-size:clamp(64px,12vw,148px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lead{font-size:17px;max-width:34em;margin:16px 0 0}
+.kick{font-family:Archivo,sans-serif;font-weight:800;font-size:19px;margin:0 0 12px}
+.note{font-size:13px;opacity:.85;margin-top:18px;max-width:40em}
+.pic{width:100%;justify-self:end}
+.fig{position:relative;height:min(52vh,440px)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.rows{display:grid;gap:10px;width:100%}
+.row{display:grid;grid-template-columns:minmax(6em,10em) minmax(0,1fr) auto;gap:12px;align-items:center;font-weight:600}
+.row b{display:block;height:28px;border-radius:4px;background:var(--a);transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:Archivo,sans-serif;font-weight:800}
+.row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes grow{from{transform:scaleX(0)}}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;width:100%}
+.cal i{border-radius:3px;background:color-mix(in srgb,var(--f) 10%,transparent);aspect-ratio:1}
+.mo{display:flex;justify-content:space-between;font-size:13px;margin-top:8px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{border:2px solid currentColor;border-radius:999px;padding:6px 14px;font-weight:600;white-space:nowrap}
+.wall{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;font-family:Archivo,sans-serif;font-weight:900;line-height:1}
+.wall span{white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:14px;width:100%}
+.tile{border-top:3px solid currentColor;padding-top:10px}
+.tile .n{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(30px,3.6vw,44px);line-height:1;white-space:nowrap}
+.tile .l{font-size:14px;margin-top:6px}
+.card{background:var(--paper);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,32px);width:100%}
+.card h3{font:900 28px/1.05 Archivo,sans-serif;margin:0 0 4px}
+.bar{position:fixed;top:0;left:0;right:0;display:flex;gap:4px;padding:14px max(5vw,16px) 0;z-index:3;pointer-events:none}
+.bar i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
+.bar i.on{background:#fff}
+.nav{position:fixed;right:max(5vw,16px);bottom:20px;display:flex;gap:10px;z-index:3}
+.nav button{width:52px;height:52px;border-radius:50%;border:0;background:#141210;color:#fff;font:800 22px Archivo,sans-serif;cursor:pointer}
+.nav button:hover{background:#000}.nav button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.nav button:disabled{opacity:.35;cursor:default}
+.count{position:fixed;left:max(5vw,16px);bottom:34px;font-size:13px;font-weight:600;z-index:3;background:#141210;color:#fff;padding:4px 10px;border-radius:999px}
+@media(max-width:760px){.s{grid-template-columns:minmax(0,1fr);align-content:start;gap:24px;padding-top:44px}.pic{justify-self:stretch}.fig{height:300px}.row{grid-template-columns:minmax(5em,7.5em) minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){.row b{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<main class="deck" id="deck" tabindex="0" aria-label="Claude Code Wrapped, swipe or use arrow keys"></main>
+<nav class="nav"><button id="prev" aria-label="Previous card">&lt;</button><button id="next" aria-label="Next card">&gt;</button></nav>
+<div class="count" id="count"></div>
+<script>
+{
+const D={"prompts": 10224, "sessions": 412, "activeDays": 196, "folders": 23, "first": {"date": "2026-02-09", "text": "set up a new vite app with tests"}, "last": "2026-12-06", "day": {"2026-02-09": 6, "2026-02-11": 19, "2026-02-13": 18, "2026-02-14": 16, "2026-02-15": 5, "2026-02-18": 11, "2026-02-24": 30, "2026-02-25": 10, "2026-02-26": 15, "2026-02-28": 25, "2026-03-02": 26, "2026-03-03": 9, "2026-03-04": 28, "2026-03-06": 25, "2026-03-07": 18, "2026-03-08": 29, "2026-03-09": 18, "2026-03-11": 20, "2026-03-13": 24, "2026-03-14": 15, "2026-03-18": 29, "2026-03-21": 24, "2026-03-24": 10, "2026-03-27": 31, "2026-03-31": 29, "2026-04-01": 25, "2026-04-02": 17, "2026-04-03": 34, "2026-04-04": 19, "2026-04-05": 42, "2026-04-06": 27, "2026-04-11": 26, "2026-04-13": 15, "2026-04-14": 14, "2026-04-16": 46, "2026-04-17": 13, "2026-04-18": 31, "2026-04-20": 28, "2026-04-25": 56, "2026-04-29": 20, "2026-04-30": 18, "2026-05-01": 25, "2026-05-02": 35, "2026-05-03": 24, "2026-05-04": 20, "2026-05-06": 33, "2026-05-07": 34, "2026-05-10": 40, "2026-05-11": 37, "2026-05-12": 12, "2026-05-13": 44, "2026-05-14": 58, "2026-05-15": 13, "2026-05-18": 23, "2026-05-20": 62, "2026-05-21": 43, "2026-05-22": 25, "2026-05-24": 51, "2026-05-25": 39, "2026-06-01": 45, "2026-06-02": 6, "2026-06-04": 45, "2026-06-06": 66, "2026-06-09": 18, "2026-06-10": 29, "2026-06-11": 56, "2026-06-13": 44, "2026-06-15": 33, "2026-06-19": 35, "2026-06-21": 71, "2026-06-22": 60, "2026-06-25": 11, "2026-06-26": 61, "2026-06-28": 67, "2026-07-01": 56, "2026-07-02": 55, "2026-07-05": 37, "2026-07-07": 47, "2026-07-08": 31, "2026-07-09": 68, "2026-07-10": 50, "2026-07-12": 53, "2026-07-16": 66, "2026-07-17": 46, "2026-07-18": 63, "2026-07-20": 86, "2026-07-21": 43, "2026-07-22": 49, "2026-07-23": 64, "2026-07-24": 77, "2026-07-27": 33, "2026-07-28": 46, "2026-07-29": 62, "2026-07-31": 62, "2026-08-02": 64, "2026-08-03": 63, "2026-08-05": 67, "2026-08-06": 55, "2026-08-09": 32, "2026-08-10": 54, "2026-08-11": 47, "2026-08-12": 66, "2026-08-13": 72, "2026-08-14": 81, "2026-08-15": 32, "2026-08-18": 43, "2026-08-20": 97, "2026-08-21": 65, "2026-08-23": 37, "2026-08-24": 70, "2026-08-25": 64, "2026-08-26": 31, "2026-08-27": 77, "2026-08-28": 20, "2026-09-01": 39, "2026-09-02": 48, "2026-09-03": 84, "2026-09-04": 101, "2026-09-06": 71, "2026-09-07": 59, "2026-09-08": 81, "2026-09-09": 28, "2026-09-10": 66, "2026-09-11": 24, "2026-09-12": 21, "2026-09-13": 53, "2026-09-14": 64, "2026-09-16": 16, "2026-09-17": 26, "2026-09-19": 32, "2026-09-21": 97, "2026-09-22": 71, "2026-09-23": 50, "2026-09-26": 80, "2026-09-27": 65, "2026-09-28": 33, "2026-09-29": 72, "2026-09-30": 109, "2026-10-03": 38, "2026-10-04": 107, "2026-10-05": 54, "2026-10-09": 105, "2026-10-11": 19, "2026-10-12": 74, "2026-10-13": 81, "2026-10-14": 23, "2026-10-15": 43, "2026-10-16": 56, "2026-10-19": 20, "2026-10-21": 40, "2026-10-22": 31, "2026-10-23": 97, "2026-10-24": 111, "2026-10-25": 108, "2026-10-26": 87, "2026-10-27": 43, "2026-10-28": 26, "2026-10-29": 121, "2026-10-30": 111, "2026-10-31": 72, "2026-11-01": 89, "2026-11-02": 103, "2026-11-03": 105, "2026-11-04": 97, "2026-11-05": 113, "2026-11-06": 75, "2026-11-07": 124, "2026-11-08": 106, "2026-11-09": 118, "2026-11-10": 108, "2026-11-11": 15, "2026-11-12": 34, "2026-11-13": 90, "2026-11-14": 85, "2026-11-15": 75, "2026-11-16": 120, "2026-11-17": 91, "2026-11-18": 34, "2026-11-19": 56, "2026-11-20": 69, "2026-11-21": 60, "2026-11-22": 86, "2026-11-23": 32, "2026-11-24": 67, "2026-11-25": 107, "2026-11-26": 87, "2026-11-27": 100, "2026-11-28": 97, "2026-11-29": 71, "2026-11-30": 104, "2026-12-01": 102, "2026-12-02": 98, "2026-12-03": 84, "2026-12-04": 109, "2026-12-05": 4, "2026-12-06": 35}, "months": [[2, 155], [3, 335], [4, 431], [5, 618], [6, 647], [7, 1094], [8, 1137], [9, 1390], [10, 1467], [11, 2518], [12, 432]], "hours": [93, 46, 46, 46, 139, 370, 648, 879, 972, 786, 648, 555, 509, 601, 555, 463, 416, 370, 370, 416, 463, 370, 278, 185], "week": [["Monday", 1431], ["Tuesday", 1534], ["Wednesday", 1636], ["Thursday", 1840], ["Friday", 1329], ["Saturday", 1227], ["Sunday", 1227]], "busiest": {"date": "2026-11-07", "n": 124}, "streak": {"n": 47, "start": "2026-10-21", "end": "2026-12-06"}, "lateNight": 370, "proj": [["Harbor Notes", 612], ["Pinecone CRM", 488], ["Tidepool API", 401], ["Fern Docs", 287], ["Sundial", 240], ["Kite Mobile", 198], ["Lantern", 151], ["Orchard Shop", 120]], "chips": [["ship it", 188], ["yes ship it", 41], ["looks good", 77], ["run the tests", 52], ["continue", 40], ["try again", 19]], "words": [["test", 388], ["deploy", 341], ["component", 290], ["fix", 277], ["api", 240], ["staging", 198], ["schema", 171], ["refactor", 160], ["types", 152], ["migration", 141], ["docs", 133], ["build", 128], ["review", 117], ["button", 102], ["query", 95], ["cache", 88], ["lint", 80], ["form", 74], ["auth", 70], ["release", 66]], "recent": {"from": "2026-11-06", "to": "2026-12-06", "tools": 18240, "shell": 11302, "edits": 2611, "files": 1490, "lines": 188400, "tests": 1702, "gitCommits": 540, "replies": 31200, "lang": [["TypeScript", 980], ["React (TSX)", 640], ["Python", 310], ["Markdown", 250], ["CSS", 130], ["SQL", 90], ["Shell", 70], ["YAML", 40]], "topModel": "Opus 5.5", "topShare": 94, "topTools": [["Bash", 11302], ["Edit", 1720], ["Read", 1600], ["Write", 891]]}, "mara": [["Pinecone CRM", 19.5, 2210, "2026-11-19"], ["Harbor Notes", 12.2, 1630, "2026-11-27"], ["Tidepool API", 9.8, 1101, "2026-12-01"], ["Fern Docs", 6.1, 640, "2026-11-12"], ["Sundial", 4.0, 388, "2026-11-08"]], "commits": {"total": 3128, "repos": 19, "ins": 1480000, "del": 512000, "bestDay": {"date": "2026-10-22", "n": 96}, "top": [["Harbor Notes", 820], ["Pinecone CRM", 611], ["Tidepool API", 502], ["Fern Docs", 300], ["Sundial", 241], ["Kite Mobile", 190], ["Lantern", 150], ["Orchard Shop", 101]]}, "drives": [{"root": "E:\\", "label": "ARCHIVE", "commits": 84, "repos": 4, "top": [["Old Blog", 40], ["Thesis Code", 25], ["Game Jam", 14], ["Dotfiles", 5]], "prompts": 31, "claudeProjects": ["Thesis Code"]}], "year": 2026, "asOf": "2026-12-06", "name": "Sam Rivera", "places": "this PC and the ARCHIVE drive", "persona": {"title": "The Dawn Architect", "peak": 8, "kind": "Architect", "when": "Dawn"}};
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const mil=n=>n>=1e6?(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':n>=1e4?Math.round(n/1e3)+'k':fmt(n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fd=(s,wd)=>pd(s).toLocaleDateString('en-GB',wd?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'long'});
+const hr=h=>h===0?'midnight':h===12?'noon':h<12?h+'am':(h-12)+'pm';
+const MON=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL=['','January','February','March','April','May','June','July','August','September','October','November','December'];
+const rows=(arr,unit)=>{const m=Math.max(...arr.map(r=>r[1]),1);return arr.map((r,i)=>`<div class="row"><span title="${esc(r[0])}">${esc(r[0])}</span><b style="width:${Math.max(1,r[1]/m*100).toFixed(1)}%;animation-delay:${i*60}ms"></b><span>${unit?esc(r[1])+unit:fmt(r[1])}</span></div>`).join('')};
+const P=(a,b)=>a===1?`1 ${b}`:`${fmt(a)} ${b}s`;
+const card=(bg,fg,acc,left,right)=>`<section class="s" style="--g:${bg};--f:${fg};--a:${acc||fg}"><div>${left}</div>${right}</section>`;
+const C=[];
+const today=D.asOf, streakLive=D.streak.end===today;
+const peakH=D.persona.peak, quiet=D.hours.indexOf(Math.min(...D.hours));
+const wk=[...D.week].sort((a,b)=>b[1]-a[1]);
+const mo=[...D.months].sort((a,b)=>b[1]-a[1])[0];
+const catchP=D.chips[0]||['go ahead',0];
+const catchN=D.chips.reduce((s,c)=>s+(c[0]===catchP[0]||c[0].endsWith(' '+catchP[0])?c[1]:0),0);
+const catchAlt=D.chips.filter(c=>c[0]!==catchP[0]&&c[0].endsWith(' '+catchP[0]));
+
+C.push(card('var(--clay)','#1d0d06','',`<p class="kick">${D.name?esc(D.name)+', your':'Your'} year in Claude Code</p><h1>${D.year} Wrapped</h1><p class="lead">Every project folder on ${esc(D.places)}, from your first prompt on ${fd(D.first.date)} to ${fd(D.asOf)}. Swipe, tap or use the arrow keys.</p>`,`<div class="pic fig"><svg id="hero" aria-hidden="true"></svg></div>`));
+
+C.push(card('var(--forest)','var(--lime)','',`<p class="kick">You talked to Claude</p><div class="big">${fmt(D.prompts)}</div><h2>times this year</h2><p class="lead">That's ${P(D.sessions,'session')} on ${P(D.activeDays,'different day')}, across ${P(D.folders,'project folder')}. ${D.first.text?`It started with "${esc(D.first.text)}".`:""}</p>`,`<div class="pic"><div class="cal" id="cal" role="img" aria-label="Prompts per day"></div><div class="mo" id="mo"></div></div>`));
+
+if(D.months.length>1)C.push(card('var(--pink)','var(--plum)','',`<p class="kick">Month by month</p><h2>${MONL[mo[0]]} was your month.</h2><p class="lead">${fmt(mo[1])} prompts in ${MONL[mo[0]]}, ${Math.round(100*mo[1]/D.prompts)}% of your whole year${mo[1]>D.prompts/2?', more than every other month put together':''}.</p>`,`<div class="pic fig"><svg id="months" role="img" aria-label="Prompts per month"></svg></div>`));
+
+C.push(card('var(--cobalt)','#fff','#fff',`<p class="kick">Your longest streak</p><div class="big">${P(D.streak.n,'day')}</div><h2>in a row${streakLive?', and still going':''}</h2><p class="lead">${fd(D.streak.start)} to ${streakLive?'today':fd(D.streak.end)}. Your busiest day was ${fd(D.busiest.date,1)}: ${fmt(D.busiest.n)} prompts. ${wk[0][0]} is your day overall, with ${fmt(wk[0][1])} prompts, ${fmt(wk[0][1]-wk[1][1])} more than any other weekday.</p>`,`<div class="pic rows">${rows(D.week)}</div>`));
+
+C.push(card('var(--sun)','var(--soot)','',`<p class="kick">${peakH<9?"You're up before the sun":peakH<17?'You keep office hours':peakH<22?'You come alive after dinner':'You own the night'}</p><h2>Your peak hour is ${hr(peakH)}.</h2><p class="lead">${fmt(D.hours[peakH])} prompts at that hour across the year. ${fmt(D.lateNight)} went out between midnight and 5am, and your quietest hour is ${hr(quiet)}.</p>`,`<div class="pic fig"><svg id="clock" role="img" aria-label="Prompts by hour of day"></svg></div>`));
+
+if(D.proj.length)C.push(card('var(--paper)','var(--ink)','var(--clay)',`<p class="kick">Your top project</p><h1 style="font-size:clamp(40px,6.6vw,88px)">${esc(D.proj[0][0])}</h1><p class="lead">${fmt(D.proj[0][1])} prompts, the most of any folder.${D.proj[2]?` Then ${esc(D.proj[1][0])} (${fmt(D.proj[1][1])}) and ${esc(D.proj[2][0])} (${fmt(D.proj[2][1])}).`:''}</p>`,`<div class="pic rows">${rows(D.proj)}</div>`));
+
+const G=D.commits;
+if(G)C.push(card('var(--lime)','#0f2a12','',`<p class="kick">You shipped</p><div class="big">${fmt(G.total)}</div><h2>commits in ${P(G.repos,'repo')}</h2><p class="lead">${mil(G.ins)} lines added and ${mil(G.del)} removed. Your biggest day was ${fd(G.bestDay.date)} with ${fmt(G.bestDay.n)} commits. ${esc(G.top[0][0])} alone took ${fmt(G.top[0][1])}.</p>`,`<div class="pic rows">${rows(G.top)}</div>`));
+
+for(const d of D.drives){const ps=d.claudeProjects.length?` You opened Claude straight on the drive for ${esc(d.claudeProjects.join(', '))} (${P(d.prompts,'prompt')}).`:'';
+C.push(card('#ff5a36','#fff','',`<p class="kick">Meanwhile on the ${esc(d.label)} drive</p><h2>${d.commits?`${P(d.commits,'commit')} across ${P(d.repos,'repo')} on ${esc(d.root)}`:`${P(d.prompts,'prompt')} on ${esc(d.root)}`}</h2><p class="lead">${d.top.length?`${esc(d.top[0][0])} led the way.`:''}${ps} Commits already counted in a copy elsewhere are not counted twice.</p>`,d.top.length?`<div class="pic rows">${rows(d.top)}</div>`:`<div class="pic wall">${d.claudeProjects.map(x=>`<span style="font-size:40px">${esc(x)}</span>`).join('')}</div>`))}
+
+if(D.chips.length)C.push(card('var(--plum)','var(--pink)','',`<p class="kick">Your catchphrase</p><h1>"${esc(catchP[0])}"</h1><p class="lead">You said it ${P(catchN,'time')}${catchAlt.length?`, counting ${catchAlt.map(c=>`${c[1]} "${esc(c[0])}"`).join(' and ')}`:''}.</p>`,`<div class="pic"><p class="kick">Your other favourite one-liners</p><div class="chips">${D.chips.filter(c=>c[0]!==catchP[0]&&!catchAlt.includes(c)).map(c=>`<span class="chip">"${esc(c[0])}" ${c[1]}x</span>`).join('')}</div></div>`));
+
+if(D.words.length){const m=D.words[0][1];C.push(card('var(--forest)','#fff','',`<p class="kick">The words you used most</p><h2>${D.words.slice(0,3).map(w=>esc(w[0][0].toUpperCase()+w[0].slice(1))).join(', ')}.</h2><p class="lead">"${esc(D.words[0][0])}" topped the list at ${fmt(m)}, then ${D.words.slice(1,6).map(w=>esc(w[0])).join(', ')}.</p>`,`<div class="pic wall">${D.words.map(w=>`<span style="font-size:${(15+Math.sqrt(w[1]/m)*58).toFixed(0)}px;opacity:${(.55+.45*w[1]/m).toFixed(2)}">${esc(w[0])}</span>`).join('')}</div>`))}
+
+const R=D.recent;
+if(R)C.push(card('var(--paper)','var(--ink)','var(--cobalt)',`<p class="kick">Under the hood, ${fd(R.from)} to ${fd(R.to)}</p><h2>${fmt(R.tools)} things Claude did for you</h2><p class="lead">${fmt(R.shell)} shell commands, ${fmt(R.edits)} file edits across ${fmt(R.files)} files and about ${fmt(Math.round(R.lines/100)*100)} lines written.${R.lang[0]?` ${esc(R.lang[0][0])} led the languages.`:''} ${esc(R.topModel)} wrote ${R.topShare}% of the replies.</p><p class="note">Claude Code keeps full session logs for a limited time (30 days by default), so this card covers only that window. Every other card covers the whole year.</p>`,`<div class="pic rows">${rows(R.lang)}</div>`));
+
+if(D.mara.length){const M=D.mara[0];C.push(card('var(--sun)','var(--soot)','',`<p class="kick">Your marathon session</p><div class="big">${M[1]} hours</div><h2>of ${esc(M[0])}, from ${fd(M[3])}</h2><p class="lead">One session kept open for ${M[1]} hours, with ${fmt(M[2])} replies from Claude.${D.mara[1]?` ${esc(D.mara[1][0])} (${D.mara[1][1]} hours) came next.`:''}</p>`,`<div class="pic rows">${rows(D.mara.map(m=>[m[0],m[1]]),'h')}</div>`))}
+
+{const blurbs={Deployer:"You don't ask whether it works locally, you ask whether it's live.",Debugger:'You chase every red line until it turns green.',Designer:'You show Claude what you mean, screenshot by screenshot.',Architect:'You plan the shape of things before the first line.',Tester:'Nothing ships until the tests say so.',Builder:'You just keep building.'};
+const when={Dawn:'Awake before the sun',Daylight:'Steady through the working day',Evening:'Strongest after dark',Midnight:'Running well past midnight'}[D.persona.when];
+const t=[[fmt(D.prompts),'prompts'],G?[fmt(G.total),'commits']:[fmt(D.sessions),'sessions'],[P(D.streak.n,'day'),'best streak'],[hr(peakH),'peak hour'],G?[mil(G.ins),'lines added']:[fmt(D.activeDays),'active days'],[fmt(D.folders),'project folders']];
+C.push(card('var(--clay)','#1d0d06','',`<p class="kick">Your Claude Code personality</p><h1 style="font-size:clamp(44px,7.4vw,96px)">${esc(D.persona.title)}</h1><p class="lead">${when}, peaking at ${hr(peakH)}. ${blurbs[D.persona.kind]}${R&&R.tests?` ${fmt(R.tests)} test commands and ${fmt(R.gitCommits)} git commits in the last stretch alone.`:''}</p>`,`<div class="pic card"><h3>Your ${D.year}</h3><p style="margin:0 0 18px">Claude Code, ${esc(D.places)}</p><div class="tiles">${t.map(x=>`<div class="tile"><div class="n">${x[0]}</div><div class="l">${x[1]}</div></div>`).join('')}</div></div>`))}
+
+const deck=document.getElementById('deck');deck.innerHTML=C.join('');
+
+/* calendar */
+{const s0=pd(D.first.date);s0.setDate(s0.getDate()-((s0.getDay()+6)%7));const end=pd(D.asOf);let h='',mos=[],wks=0;const mx=D.busiest.n;
+for(const d=new Date(s0);d<=end;d.setDate(d.getDate()+1)){if(d.getDay()===1)wks++;const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,v=D.day[k]||0;if(d.getDate()===1||!mos.length)mos.push(MON[d.getMonth()+1]);
+h+=`<i title="${d.toDateString()}: ${v} prompts"${v?` style="background:color-mix(in srgb,var(--f) ${Math.round(30+70*Math.sqrt(v/mx))}%,transparent)"`:''}></i>`}
+const cal=document.getElementById('cal');cal.innerHTML=h;cal.style.gridTemplateColumns=`repeat(${wks},minmax(0,1fr))`;cal.style.gap=wks>30?'3px':'4px';
+document.getElementById('mo').innerHTML=mos.map(m=>`<span>${m}</span>`).join('')}
+
+const svgM=document.getElementById('months'),svgC=document.getElementById('clock'),svgH=document.getElementById('hero');
+const drawM=()=>{if(!svgM)return;const W=svgM.clientWidth,H=svgM.clientHeight;if(!W)return;const b=34,t=36,n=D.months.length,gw=W/n,m=Math.max(...D.months.map(r=>r[1]));
+svgM.innerHTML=D.months.map((r,i)=>{const h=Math.max(3,(H-b-t)*r[1]/m),x=i*gw+gw*.12,w=gw*.76,y=H-b-h;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${r[1]===m?'var(--plum)':'color-mix(in srgb,var(--plum) 55%,transparent)'}"/><text x="${x+w/2}" y="${y-10}" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="${W<520?12:16}" fill="var(--plum)">${W<520&&r[1]<m/10?'':fmt(r[1])}</text><text x="${x+w/2}" y="${H-10}" text-anchor="middle" font-size="${W<520&&n>8?11:14}" font-weight="600" fill="var(--plum)">${MON[r[0]]}</text>`}).join('')};
+const drawC=()=>{const W=svgC.clientWidth,H=svgC.clientHeight;if(!W)return;const cx=W/2,cy=H/2,R=Math.min(W,H)/2-26,r0=R*.3,m=Math.max(...D.hours);let s=`<circle cx="${cx}" cy="${cy}" r="${r0-6}" fill="var(--soot)"/><text x="${cx}" y="${cy+r0*.18}" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="${Math.round(r0*(hr(peakH).length>4?.4:.55))}" fill="var(--sun)">${hr(peakH)}</text>`;
+const p=(a,rr)=>`${(cx+rr*Math.cos(a)).toFixed(1)},${(cy+rr*Math.sin(a)).toFixed(1)}`;
+D.hours.forEach((v,i)=>{const a0=(i/24)*2*Math.PI-Math.PI/2+.02,a1=((i+1)/24)*2*Math.PI-Math.PI/2-.02,r=r0+(R-r0)*v/m;s+=`<path d="M${p(a0,r0)}L${p(a0,r)}A${r},${r} 0 0 1 ${p(a1,r)}L${p(a1,r0)}A${r0},${r0} 0 0 0 ${p(a0,r0)}Z" fill="var(--soot)" opacity="${i===peakH?1:.45}"/>`});
+[[0,'midnight'],[6,'6am'],[12,'noon'],[18,'6pm']].forEach(([h,l])=>{const a=(h/24)*2*Math.PI-Math.PI/2;s+=`<text x="${cx+(R+14)*Math.cos(a)}" y="${cy+(R+14)*Math.sin(a)+5}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--soot)" style="paint-order:stroke;stroke:var(--sun);stroke-width:4px">${l}</text>`});svgC.innerHTML=s};
+const drawH=()=>{const W=svgH.clientWidth,H=svgH.clientHeight;if(!W)return;const cx=W/2,cy=H/2,S=Math.min(W,H)*.76;const cols=['#1d0d06','#f6f3ee','#ff9ec4','#1f3bff','#c6f36b','#ffd84d','#0f3d2e'];let s='';
+for(let i=0;i<7;i++){const z=S*(1-i*.13);s+=`<rect x="${cx-z/2}" y="${cy-z/2}" width="${z}" height="${z}" rx="${z*.18}" fill="${cols[i]}" transform="rotate(${i*9-14} ${cx} ${cy})"/>`}
+s+=`<text x="${cx}" y="${cy+S*.06}" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="${S*.2}" fill="#f6f3ee">${D.year}</text>`;svgH.innerHTML=s};
+const ro=new ResizeObserver(()=>{drawM();drawC();drawH()});[svgM,svgC,svgH].filter(Boolean).forEach(e=>ro.observe(e));
+
+const cards=[...deck.children],bar=document.getElementById('bar'),cnt=document.getElementById('count'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+bar.innerHTML=cards.map(()=>'<i></i>').join('');let cur=0;
+const show=i=>{cur=i;[...bar.children].forEach((b,j)=>b.classList.toggle('on',j<=i));cnt.textContent=`${i+1} of ${cards.length}`;pv.disabled=i===0;nx.disabled=i===cards.length-1};
+const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));cards[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)show(cards.indexOf(e.target))}),{root:deck,threshold:[.6]});cards.forEach(c=>io.observe(c));
+pv.addEventListener('click',()=>go(cur-1));nx.addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+deck.addEventListener('click',e=>{if(e.target.closest('button,a')||getSelection().toString())return;go(e.clientX<innerWidth*.3?cur-1:cur+1)});
+const fromHash=()=>{const m=/^#card-(\d+)$/.exec(location.hash);if(m){const i=Math.max(0,Math.min(cards.length-1,+m[1]-1));cards[i].scrollIntoView({behavior:'auto',inline:'start',block:'nearest'});show(i)}};
+addEventListener('hashchange',fromHash);
+show(0);fromHash();
+}
+</script>
+</body>
+</html>

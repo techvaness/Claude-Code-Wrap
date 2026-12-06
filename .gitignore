@@ -1,0 +1,22 @@
+# Your own Wrapped output: personal data, never commit
+data.json
+!examples/sample-data.json
+preview/
+mine/
+my-wrapped/
+out/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Local assistant config stays on each machine
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
